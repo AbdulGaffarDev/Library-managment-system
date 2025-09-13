@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Books</title>
+    <link rel="stylesheet" href="CSS/Popup.css">
+    <link rel="stylesheet" href="CSS/All Books.css">
+    <link rel="stylesheet" href="Icons/bootstrap-icons.css">    
+</head>
+<body>       
+    <div id="container">
+        <h1>ALL Books Details</h1>
+        <table id="table"  border="1">
+            <tr>
+                <th>Book</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quick Options</th>
+            </tr>
+        </table>
+        <button id="goBack" onClick="Back()">Go Back</button>
+    </div>
+    <!-- Popup  as alert-->
+<div id="Popup">
+    <div id="text">
+        Name of book already exists.
+    </div>
+    <div id="buttons">
+        <button id="no" onClick="no()" ></button>
+        <button id="yes" onClick="yes()">OK</button>
+    </div>
+</div>
+    <!-- Popup for edit book -->
+    <div id="editing">
+        <h1>Edit Mode</h1>
+        <br> 
+        <form action="JavaScript:void(0)" onSubmit="edited()" method="post">
+            <input type="text" name="bookName" id="book" placeholder="Book Name" required><br/><br/>  
+            <input type="text" name="author" id="author" placeholder="Author Name" required><br/><br/>
+            <input type="number" name="bookPrice" id="price" placeholder="Book Price" required><br/><br/>
+            <input type="text" name="category" id="category" placeholder="Category" required><br/><br/>
+            <input type="submit" value="Done" id="Submit">
+        </form>
+    </div>
+    <script src="JS/All Books.js"></script>
+</body>
+</html>

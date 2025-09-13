@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Book</title>
+    <link rel="stylesheet" href="CSS/Popup.css">
+    <link rel="stylesheet" href="CSS/Sign-Up.css">
+</head>
+<body>
+    <div class="body">
+      <div class="formBody">
+          <h2>Delete Book</h2>
+          <br/>
+          <form action="JavaScript:void(0)" onSubmit="deletingBook()" method="post">
+             <input type="text" name="bookName" id="BookName" placeholder="Book Name" required><br/><br/>  
+             <input type="text" name="category" id="bookCategory" placeholder="Category" required><br/><br/>
+             <input type="text" name="author" id="authorName" placeholder="Author Name (Optional)" ><br/><br/>
+             <input type="submit" value="Delete" id="Submit" style="width: 45%; padding: 7px; margin-top: 8%;">
+          </form>
+          <br/>
+          <h5><a href="Admin Site.html" style="font-size:111%;">Go To Home Page</a></h5>
+      </div>
+    </div>
+    
+<!-- Popup -->
+<div id="Popup">
+    <div id="text">
+    </div>
+    <div id="buttons">
+        <button id="no" onClick="no()" ></button>
+        <button id="yes" onClick="yes()"></button>
+    </div>
+</div>
+    <script src="JS/Delete Book.js"></script>
+</body>
+</html>
