@@ -153,69 +153,76 @@ var bookName,indexAtBookIs,indexAtBookIsInIssedBooks,editButton,selectButton,sel
             }
             //loading data for page
         loadingData=()=>{
-            for(var i=0;i<allBooksData.length;i++){
-              creatingRow=document.createElement("tr");
-              document.getElementById("table").appendChild(creatingRow)
-              author=document.createElement("td")
-              category=document.createElement("td")
-              price=document.createElement("td")
-              bookName=document.createElement("td")
-              selection=document.createElement("td")
-              editButton=document.createElement("button")
-              selectButton=document.createElement("button")
-              editButton.className="editing"
-              editButton.innerHTML="Edit"
-              creatingRow.id="rowNo"+i;
-              selection.className="confirmationBox"
-              // Converting into CamelCase
-              bookNameInCamelCase=caseConverter(allBooksData[i].bookName);
-              authorNameInCamelCase=caseConverter(allBooksData[i].authorName)
-              bookCategoryInCamelCase=caseConverter(allBooksData[i].bookCategory)
-              //Assigning value
-              if(loggedInUser.Role==="admin"){
-                selectButton.className="delete" 
-                selectButton.innerHTML="Delete"
-              }
-              else{
-                editButton.style.display="none"
-                selectButton.innerHTML="Request"
-                selectButton.className="request"
-                
-              }
-               price.innerHTML=allBooksData[i].bookPrice
-               bookName.innerHTML=bookNameInCamelCase
-               author.innerHTML=authorNameInCamelCase;
-               category.innerHTML=bookCategoryInCamelCase
-               creatingRow.appendChild(bookName)
-               creatingRow.appendChild(author)
-               creatingRow.appendChild(category)
-               creatingRow.appendChild(price)
-               creatingRow.appendChild(selection)
-               selection.appendChild(editButton)
-               selection.appendChild(selectButton)
-               selectButton.addEventListener("click",deletingOrRequesting)
-               editButton.addEventListener("click",editingData)
-           //checking for search
-               var searchedTerm=localStorage.getItem("searchedTerm")
-           if(searchedTerm===null){
-               searchedTerm="";
-           }
-           var parent=document.getElementById("rowNo"+i)
-           if(allBooksData[i].bookName===searchedTerm.toLowerCase()){
-                 parent.childNodes[0].className="searchedTerm"
-           }
-           else if(allBooksData[i].authorName===searchedTerm.toLowerCase()){
-                 parent.childNodes[1].className="searchedTerm"
-           }
-           else if(allBooksData[i].bookCategory===searchedTerm.toLowerCase()){
-                 parent.childNodes[2].className="searchedTerm"
-           }
-           if((allBooksData.length-1)===i){
-               localStorage.removeItem("searchedTerm")
-             // remove the searched term when all data is loaded
-           }
-        }
+            var searchedTerm=localStorage.getItem("searchedTerm")
+            if(searchedTerm===null){
+                searchedTerm="";
             }
+            var booksToShow = allBooksData;
+            if(searchedTerm.trim() !== ""){
+                booksToShow = allBooksData.filter(book =>
+                    book.bookName.toLowerCase().includes(searchedTerm.toLowerCase()) ||
+                    book.authorName.toLowerCase().includes(searchedTerm.toLowerCase()) ||
+                    book.bookCategory.toLowerCase().includes(searchedTerm.toLowerCase())
+                );
+            }
+            if(booksToShow.length === 0){
+                creatingRow = document.createElement("tr")
+                var noData = document.createElement("th")
+                noData.innerHTML = "No Data Found";
+                noData.colSpan = "5";
+                noData.style.textAlign = "center"
+                noData.style.color = "red"
+                noData.style.padding = "2%"
+                creatingRow.appendChild(noData)
+                document.getElementById("table").appendChild(creatingRow)
+            }
+            else{
+                for(var i=0;i<booksToShow.length;i++){
+                  creatingRow=document.createElement("tr");
+                  document.getElementById("table").appendChild(creatingRow)
+                  author=document.createElement("td")
+                  category=document.createElement("td")
+                  price=document.createElement("td")
+                  bookName=document.createElement("td")
+                  selection=document.createElement("td")
+                  editButton=document.createElement("button")
+                  selectButton=document.createElement("button")
+                  editButton.className="editing"
+                  editButton.innerHTML="Edit"
+                  creatingRow.id="rowNo"+i;
+                  selection.className="confirmationBox"
+                  // Converting into CamelCase
+                  bookNameInCamelCase=caseConverter(booksToShow[i].bookName);
+                  authorNameInCamelCase=caseConverter(booksToShow[i].authorName)
+                  bookCategoryInCamelCase=caseConverter(booksToShow[i].bookCategory)
+                  //Assigning value
+                  if(loggedInUser.Role==="admin"){
+                    selectButton.className="delete"
+                    selectButton.innerHTML="Delete"
+                  }
+                  else{
+                    editButton.style.display="none"
+                    selectButton.innerHTML="Request"
+                    selectButton.className="request"
+
+                  }
+                   price.innerHTML=booksToShow[i].bookPrice
+                   bookName.innerHTML=bookNameInCamelCase
+                   author.innerHTML=authorNameInCamelCase;
+                   category.innerHTML=bookCategoryInCamelCase
+                   creatingRow.appendChild(bookName)
+                   creatingRow.appendChild(author)
+                   creatingRow.appendChild(category)
+                   creatingRow.appendChild(price)
+                   creatingRow.appendChild(selection)
+                   selection.appendChild(editButton)
+                   selection.appendChild(selectButton)
+                   selectButton.addEventListener("click",deletingOrRequesting)
+                   editButton.addEventListener("click",editingData)
+                }
+            }
+            localStorage.removeItem("searchedTerm")
+        }
             loadingData();
         }
 Back=()=>{
